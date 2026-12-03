@@ -1,0 +1,10 @@
+{
+  "name": "taoyuan-campus-model-tools",
+  "private": true,
+  "scripts": {
+    "build:compat": "node build-compat-model.mjs"
+  },
+  "dependencies": {
+    "meshoptimizer": "0.22.0"
+  }
+}

@@ -23,7 +23,8 @@ COLORS = {
     "rim": "#b95e43", "solar": "#293544", "solar-frame": "#777f83",
     "screen": "#343f47", "screen-blue": "#465969", "screen-warm": "#5e5b54",
     "padded-blue": "#466899", "stone": "#817e71", "recess": "#41484a",
-    "plaque": "#817057",
+    "plaque": "#817057", "stage-tile": "#b4786b",
+    "stage-roof": "#625b59", "stage-edge": "#ddd3c5",
 }
 groups = {}
 active = None
@@ -38,6 +39,14 @@ def quad(material, a, b, c, d):
     active[material].extend(((a, b, c), (a, c, d)))
 
 
+def roof_quad(material, a, b, c, d):
+    points = [(x,z) for x,_,z in (a,b,c)]
+    if cross(*points) > 0:
+        quad(material,d,c,b,a)
+    else:
+        quad(material,a,b,c,d)
+
+
 def cross(a, b, c):
     return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
@@ -46,7 +55,7 @@ def upward(point, height):
     return point[0], height, point[1]
 
 
-def surface(material, polygon, height):
+def surface(material, polygon, height, *, underside=False):
     # All exported ground polygons have simple outlines. An ear-clipped cap
     # handles recessed corners without filling their exterior.
     points = list(polygon)
@@ -63,12 +72,14 @@ def surface(material, polygon, height):
                 for p in points if p not in (a, b, c)
             )
             if not occupied:
-                active[material].append(tuple(upward(p, height) for p in (a, b, c)))
+                face = (c,b,a) if underside else (a,b,c)
+                active[material].append(tuple(upward(p, height) for p in face))
                 points.pop(i)
                 break
         else:
             raise ValueError(f"Cannot triangulate {polygon!r}")
-    active[material].append(tuple(upward(p, height) for p in points))
+    face = points[::-1] if underside else points
+    active[material].append(tuple(upward(p, height) for p in face))
 
 
 def lerp(a, b, factor):
@@ -175,8 +186,8 @@ def athletics():
     outer, inner = aligned_track_edges(POLYGONS["track-outer"], POLYGONS["track-inner"])
     for i in range(len(outer)):
         j = (i + 1) % len(outer)
-        quad("rubber", upward(outer[i],.085), upward(outer[j],.085),
-             upward(inner[j],.085), upward(inner[i],.085))
+        roof_quad("rubber", upward(outer[i],.085), upward(outer[j],.085),
+                  upward(inner[j],.085), upward(inner[i],.085))
     surface("rubber", POLYGONS["track-straight"], .14)
     surface("grass", POLYGONS["track-inner"], .085)
     for lane in range(7):
@@ -203,7 +214,8 @@ def canopy():
             x,z = lerp(*side, k/4)
             box("steel", (x,3.84,z), .19,7.5,.19)
             box("padded-blue", (x,.79,z), .31,1.39,.31)
-    quad("white", upward(a,7.75),upward(b,7.75),upward(c,7.7),upward(d,7.7))
+    roof_quad("white", upward(a,7.75),upward(b,7.75),upward(c,7.7),upward(d,7.7))
+    surface("white", polygon, 7.62, underside=True)
     screen_colors = ("screen", "screen-blue", "screen", "screen-warm", "screen")
     for left, right in ((a,b),(b,c),(c,d),(d,a)):
         count = round(math.dist(left,right)/.34)
@@ -307,7 +319,7 @@ def science():
     west,east = lerp(a,f,.5),lerp(b,c,.5)
     ridge = height+1.34
     for left, right in ((a,b),(f,c)):
-        quad("roof",upward(left,height),upward(right,height),upward(east,ridge),upward(west,ridge))
+        roof_quad("roof",upward(left,height),upward(right,height),upward(east,ridge),upward(west,ridge))
 
         def panel_point(u,v,lift=.17):
             x,z = lerp(lerp(left,right,u),lerp(west,east,u),v)
@@ -317,10 +329,47 @@ def science():
             u,v = .16+.61*column/16,.16+.61*(column+.91)/16
             for row in range(3):
                 p,q = .39+row*.14,.39+(row+.88)*.14
-                quad("solar",panel_point(u,p),panel_point(v,p),
-                     panel_point(v,q),panel_point(u,q))
+                roof_quad("solar",panel_point(u,p),panel_point(v,p),
+                          panel_point(v,q),panel_point(u,q))
     for left,top,right in ((a,west,f),(b,east,c)):
         active["white"].append((upward(left,height),upward(top,ridge),upward(right,height)))
+
+
+def platform():
+    group("司令台")
+    roof = POLYGONS["platform"]
+    footprint = [
+        (-17.7, -31.9), (-3.2, -32.1), (-2.2, -18.7),
+        (-4.2, -17.55), (-7.0, -16.95), (-10.1, -16.73),
+        (-13.2, -16.98), (-16.0, -17.65), (-17.2, -18.6),
+    ]
+    sides("stage-tile", footprint, .06, 1.08)
+    sides("stage-edge", footprint, 1.08, 1.32)
+    surface("stage-edge", footprint, 1.32)
+    sides("stage-edge", roof, 5.34, 5.72)
+    surface("stage-roof", roof, 5.72)
+    surface("stage-edge", roof, 5.34, underside=True)
+
+    # Three cream downstand beams run between the rear wall and canopy edge.
+    for x, front in ((-14.5, -16.4), (-10.3, -15.45), (-6.1, -15.45)):
+        length = front + 32.6
+        box("stage-edge", (x, 5.20, front-length/2), .39, .31, length)
+    box("white", (-10.4, 3.32, -32.0), 14.35, 4.0, .41)
+    for x in (-17.25, -3.4):
+        box("stage-tile", (x, 1.69, -29.5), .71, 1.28, .72)
+        box("white", (x, 3.89, -29.5), .71, 3.14, .72)
+
+
+def external_buildings():
+    # Only the three-storey exterior volumes and their visible roof colors
+    # are documented. Detailed wall finishes and fenestration remain open.
+    for key, roof_color in (("kindergarten", "roof"), ("annex", "steel")):
+        name = DATA["nearbyBuildings"][key]["name"]
+        group(name)
+        polygon = POLYGONS[key]
+        height = DATA["nearbyBuildings"][key]["estimatedHeight"]
+        sides("white", polygon, 0, height)
+        surface(roof_color, polygon, height)
 
 
 def linear(value):
@@ -398,5 +447,7 @@ athletics()
 canopy()
 gym()
 science()
+platform()
+external_buildings()
 write_glb()
 save_blender()

@@ -332,6 +332,88 @@
         -62.92,
         -30.09
       ]
+    ],
+    "platform": [
+      [
+        -18.79,
+        -33.32
+      ],
+      [
+        -2.81,
+        -33.86
+      ],
+      [
+        -0.91,
+        -17.16
+      ],
+      [
+        -4.98,
+        -15.28
+      ],
+      [
+        -15.54,
+        -15.28
+      ],
+      [
+        -18.24,
+        -16.62
+      ]
+    ],
+    "kindergarten": [
+      [
+        86.0,
+        -30.36
+      ],
+      [
+        88.98,
+        -33.86
+      ],
+      [
+        96.57,
+        -36.55
+      ],
+      [
+        104.69,
+        -37.36
+      ],
+      [
+        109.02,
+        -33.86
+      ],
+      [
+        108.21,
+        -27.39
+      ],
+      [
+        104.15,
+        -24.43
+      ],
+      [
+        94.94,
+        -22.82
+      ],
+      [
+        88.44,
+        -24.97
+      ]
+    ],
+    "annex": [
+      [
+        57.9,
+        107.6
+      ],
+      [
+        75.2,
+        106.4
+      ],
+      [
+        76.9,
+        132.3
+      ],
+      [
+        59.6,
+        133.4
+      ]
     ]
   },
   "infieldCourts": [
@@ -390,6 +472,34 @@
       "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224526/438806",
       "imageryYear": "2024",
       "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224526/438806"
+    },
+    "platform": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438806",
+      "streetPhoto": "https://www.tyjh.tyc.edu.tw/uploads/1730943352347VHUkMJUH.jpg"
+    },
+    "kindergarten": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438808",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438808"
+    },
+    "annex": {
+      "footprint": "https://www.openstreetmap.org/way/1329399767",
+      "schoolPlan": "https://www.tyjh.tyc.edu.tw/uploads/17506632592253x9eeOPB.pdf",
+      "cityAddress": "https://family.tycg.gov.tw/cp.aspx?n=8305"
+    }
+  },
+  "nearbyBuildings": {
+    "kindergarten": {
+      "name": "中福非營利幼兒園",
+      "floors": 3,
+      "estimatedHeight": 9.1
+    },
+    "annex": {
+      "name": "綜合大樓",
+      "floors": 3,
+      "estimatedHeight": 10.2
     }
   }
 }
