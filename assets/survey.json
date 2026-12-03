@@ -1,0 +1,395 @@
+{
+  "originWgs84": [
+    121.30491,
+    24.99633
+  ],
+  "axes": "Metres X east, Z south. Heights are model estimates.",
+  "polygonsXZ": {
+    "science": [
+      [
+        -71.32,
+        80.32
+      ],
+      [
+        -37.47,
+        76.55
+      ],
+      [
+        -35.57,
+        94.32
+      ],
+      [
+        -48.3,
+        95.4
+      ],
+      [
+        -49.38,
+        97.02
+      ],
+      [
+        -69.15,
+        97.56
+      ]
+    ],
+    "covered-court": [
+      [
+        -57.51,
+        -30.36
+      ],
+      [
+        -27.45,
+        -33.05
+      ],
+      [
+        -26.64,
+        -15.01
+      ],
+      [
+        -55.88,
+        -12.31
+      ]
+    ],
+    "track-outer": [
+      [
+        -37.74,
+        -12.58
+      ],
+      [
+        24.27,
+        -16.89
+      ],
+      [
+        34.02,
+        -15.82
+      ],
+      [
+        40.51,
+        -10.97
+      ],
+      [
+        45.93,
+        -2.35
+      ],
+      [
+        48.91,
+        9.77
+      ],
+      [
+        49.45,
+        21.89
+      ],
+      [
+        47.83,
+        28.89
+      ],
+      [
+        42.41,
+        35.89
+      ],
+      [
+        34.83,
+        40.47
+      ],
+      [
+        30.23,
+        41.81
+      ],
+      [
+        -37.74,
+        47.47
+      ],
+      [
+        -43.97,
+        46.39
+      ],
+      [
+        -49.11,
+        44.51
+      ],
+      [
+        -54.26,
+        39.39
+      ],
+      [
+        -58.59,
+        32.93
+      ],
+      [
+        -61.03,
+        25.39
+      ],
+      [
+        -61.3,
+        16.5
+      ],
+      [
+        -59.4,
+        7.34
+      ],
+      [
+        -55.34,
+        -0.47
+      ],
+      [
+        -49.65,
+        -6.39
+      ],
+      [
+        -43.7,
+        -10.7
+      ]
+    ],
+    "track-inner": [
+      [
+        -36.11,
+        -3.43
+      ],
+      [
+        24.0,
+        -6.39
+      ],
+      [
+        31.85,
+        -5.85
+      ],
+      [
+        36.72,
+        -3.16
+      ],
+      [
+        40.51,
+        1.96
+      ],
+      [
+        42.95,
+        8.96
+      ],
+      [
+        43.76,
+        17.04
+      ],
+      [
+        43.22,
+        23.23
+      ],
+      [
+        40.24,
+        28.62
+      ],
+      [
+        35.37,
+        32.39
+      ],
+      [
+        29.68,
+        35.89
+      ],
+      [
+        -37.2,
+        41.81
+      ],
+      [
+        -43.16,
+        39.93
+      ],
+      [
+        -48.84,
+        36.7
+      ],
+      [
+        -52.63,
+        31.31
+      ],
+      [
+        -54.53,
+        25.12
+      ],
+      [
+        -54.8,
+        18.12
+      ],
+      [
+        -53.17,
+        11.92
+      ],
+      [
+        -49.65,
+        5.73
+      ],
+      [
+        -45.05,
+        1.15
+      ],
+      [
+        -40.72,
+        -1.54
+      ]
+    ],
+    "track-straight": [
+      [
+        -69.96,
+        -10.16
+      ],
+      [
+        42.41,
+        -17.16
+      ],
+      [
+        46.2,
+        -7.74
+      ],
+      [
+        -69.15,
+        0.07
+      ]
+    ],
+    "basketball-west": [
+      [
+        -41.26,
+        1.69
+      ],
+      [
+        -26.64,
+        1.15
+      ],
+      [
+        -24.74,
+        29.43
+      ],
+      [
+        -39.91,
+        30.5
+      ]
+    ],
+    "basketball-west-center": [
+      [
+        -24.47,
+        0.88
+      ],
+      [
+        -9.85,
+        0.07
+      ],
+      [
+        -7.95,
+        28.08
+      ],
+      [
+        -22.85,
+        29.16
+      ]
+    ],
+    "basketball-east-center": [
+      [
+        -7.41,
+        0.07
+      ],
+      [
+        7.48,
+        -1.0
+      ],
+      [
+        9.65,
+        27.0
+      ],
+      [
+        -5.52,
+        27.81
+      ]
+    ],
+    "basketball-east": [
+      [
+        9.65,
+        -1.54
+      ],
+      [
+        24.54,
+        -2.62
+      ],
+      [
+        26.71,
+        25.39
+      ],
+      [
+        11.54,
+        26.46
+      ]
+    ],
+    "gym": [
+      [
+        -65.09,
+        -51.36
+      ],
+      [
+        -21.49,
+        -55.4
+      ],
+      [
+        -17.97,
+        -34.39
+      ],
+      [
+        -62.92,
+        -30.09
+      ]
+    ]
+  },
+  "infieldCourts": [
+    "basketball-west",
+    "basketball-west-center",
+    "basketball-east-center",
+    "basketball-east"
+  ],
+  "sources": {
+    "science": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224528/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224528/438806"
+    },
+    "covered-court": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438806"
+    },
+    "track-outer": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438806"
+    },
+    "track-inner": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438806"
+    },
+    "track-straight": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438806"
+    },
+    "basketball-west": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438806"
+    },
+    "basketball-west-center": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438806"
+    },
+    "basketball-east-center": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438807",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438807"
+    },
+    "basketball-east": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224527/438807",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224527/438807"
+    },
+    "gym": {
+      "orthophoto": "https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/19/224526/438806",
+      "imageryYear": "2024",
+      "crossCheck": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/224526/438806"
+    }
+  }
+}
