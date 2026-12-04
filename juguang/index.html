@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5ec">
+  <meta name="description" content="桃園市立桃園國民中學的 3D 校園導覽。鳥瞰校舍、走進操場，並查看公開資料與模型的還原範圍。">
+  <title>桃園國中・3D 校園導覽</title>
+  <link rel="icon" href="./assets/campus.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="./" aria-label="桃園國中校園導覽首頁">
+      <span class="brand-icon" data-i="mark"></span>
+      <span><strong>桃園國中</strong><small>3D 校園導覽</small></span>
+    </a>
+    <div class="header-right">
+      <button id="help" class="subtle" type="button"><span data-i="help"></span><span>操作說明</span></button>
+      <button id="evidence" class="subtle sources-button" type="button"><span data-i="source"></span><span>資料來源</span></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="campus-app">
+      <aside class="sidebar" id="sidebar" aria-label="校園地標">
+        <div class="intro">
+          <div class="eyebrow"><span data-i="pin"></span> 桃園市・桃園區</div>
+          <h1>桃園國中</h1>
+          <p class="full-name">桃園市立桃園國民中學</p>
+          <p class="intro-note">從空中看校園，或走進莒光街正門逛一圈。</p>
+        </div>
+
+        <div class="landmarks">
+          <div class="section-head">
+            <h2>探索地標</h2>
+            <button class="icon-button close-drawer" id="closeDrawer" title="關閉地標" aria-label="關閉地標" type="button"><span data-i="close"></span></button>
+          </div>
+          <div class="filters" aria-label="篩選地標">
+            <button type="button" class="filter" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="filter" data-filter="校舍" aria-pressed="false">校舍</button>
+            <button type="button" class="filter" data-filter="運動場地" aria-pressed="false">運動場地</button>
+          </div>
+          <div id="landmarkList" class="landmark-list"></div>
+        </div>
+
+        <div class="side-foot">
+          <span data-i="layers"></span>
+          <span>公開圖資重建 · <button type="button" id="limitations">查看還原範圍</button></span>
+        </div>
+      </aside>
+
+      <section class="stage" id="stage" aria-label="互動校園檢視器">
+        <div class="viewport" id="viewport"></div>
+        <canvas id="fallbackMap" class="fallback-map" hidden aria-label="校園平面導覽"></canvas>
+        <div class="loading" id="loading" role="status"><span></span> 載入校園模型中</div>
+        <div id="markers" class="markers"></div>
+
+        <div class="stage-top">
+          <div class="modes" role="group" aria-label="切換視角">
+            <button type="button" data-mode="orbit" aria-pressed="true"><span data-i="cube"></span> 校園鳥瞰</button>
+            <button type="button" data-mode="walk" aria-pressed="false"><span data-i="walk"></span> 第一人稱</button>
+          </div>
+          <button class="compass" id="compass" type="button" aria-label="將視角轉向北方" title="將視角轉向北方">
+            <span>北</span><i></i>
+          </button>
+        </div>
+
+        <div class="comparison-views" role="group" aria-label="固定比對視角">
+          <span>固定比對視角</span>
+          <button type="button" data-comparison-view="overview" aria-pressed="false">全校俯視</button>
+          <button type="button" data-comparison-view="gate" aria-pressed="false">莒光街正門</button>
+          <button type="button" data-comparison-view="atrium-track" aria-pressed="false">川堂往操場</button>
+          <button type="button" data-comparison-view="track-buildings" aria-pressed="false">操場朝主要校舍</button>
+        </div>
+
+        <div class="scene-tools" role="group" aria-label="檢視工具">
+          <button type="button" id="zoomIn" title="放大" aria-label="放大"><span data-i="plus"></span></button>
+          <button type="button" id="zoomOut" title="縮小" aria-label="縮小"><span data-i="minus"></span></button>
+          <button type="button" id="reset" title="重設視角" aria-label="重設視角"><span data-i="reset"></span></button>
+          <button type="button" id="labels" title="顯示地標" aria-label="顯示地標" aria-pressed="true"><span data-i="tag"></span></button>
+        </div>
+
+        <div class="touch-control" id="touch-control" hidden>
+          <div class="touch-stick" id="stick" aria-label="移動搖桿"><span data-i="move"></span><i></i></div>
+          <div id="touchDpad" class="touch-dpad" role="group" aria-label="方向按鈕">
+            <button type="button" data-key="ArrowUp" aria-label="向前">↑</button>
+            <button type="button" data-key="ArrowLeft" aria-label="向左">←</button>
+            <button type="button" data-key="ArrowDown" aria-label="向後">↓</button>
+            <button type="button" data-key="ArrowRight" aria-label="向右">→</button>
+          </div>
+        </div>
+
+        <div class="stage-bottom">
+          <button type="button" class="mobile-landmarks" id="openDrawer" aria-controls="sidebar" aria-expanded="false"><span data-i="layers"></span> 探索地標</button>
+          <div class="control-hint" id="controlHint"></div>
+          <button class="mini" id="mini" type="button" aria-label="切換正上方校園視角">
+            <div class="mini-title"><span data-i="map"></span> 校園位置圖 <span class="mini-north">北</span></div>
+            <canvas id="miniMap" width="320" height="244" aria-hidden="true"></canvas>
+          </button>
+        </div>
+
+        <article class="spot-card" id="spotCard" hidden aria-labelledby="spotName">
+          <div class="spot-header">
+            <span class="spot-category" id="spotCategory"></span>
+            <button id="closeSpot" class="icon-button" type="button" title="關閉地標資訊" aria-label="關閉地標資訊"><span data-i="close"></span></button>
+          </div>
+          <h2 id="spotName"></h2>
+          <p id="spotSummary"></p>
+          <div class="spot-actions">
+            <button id="visit" type="button" class="primary"><span data-i="walk"></span> 到這裡走走</button>
+            <button id="spotEvidence" class="text-button" type="button">比對資料</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" type="button" class="icon-button" aria-label="關閉"><span data-i="close"></span></button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+  <noscript><p class="no-script">請啟用 JavaScript 以開啟校園導覽。</p></noscript>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./comparison.js"></script>
+</body>
+</html>
